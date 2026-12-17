@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ART SPACE - Artworks</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- 1. Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons (for search, filter, sort & social icons) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- 2. Google Fonts: Playfair & Lato -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Noto+Sans+Cypriot&family=Playfair:ital,opsz,wght@0,5..1200,300..900;1,5..1200,300..900&display=swap" rel="stylesheet">
+
+    <!-- 3. Shared Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top custom-navbar">
+      <div class="container-fluid px-4 px-lg-5">
+        <a class="navbar-brand" href="index.html">
+          <img src="Foong-img/logo.png" alt="ART SPACE Logo" class="nav-logo">
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+          <ul class="navbar-nav gap-lg-4 text-center py-3 py-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link active" href="artworks.html">Artworks</a></li>
+            <li class="nav-item"><a class="nav-link" href="artists.html">Artists</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Artworks Hero Banner -->
+    <section class="artworks-hero d-flex align-items-center">
+      <div class="container px-4 px-lg-5">
+        <div class="hero-content">
+          <h1>Artworks</h1>
+          <p>Explore a diverse collection of art from<br>different style and periods.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content: Sidebar + Gallery -->
+    <section class="container-fluid px-0">
+      <div class="row g-0">
+        
+        <!-- Left Categories Sidebar (Always visible across Desktop, Tablet & Mobile) -->
+        <aside class="col-4 col-md-3 col-lg-2 categories-sidebar py-4 py-md-5 px-2 px-sm-3 px-lg-4">
+          <h3 class="sidebar-title mb-3 mb-md-4">Categories</h3>
+          <ul class="list-unstyled category-menu mb-0" id="categoryMenu">
+            <li><button type="button" class="category-btn active" data-category="all">All</button></li>
+            <li><button type="button" class="category-btn" data-category="painting">Painting</button></li>
+            <li><button type="button" class="category-btn" data-category="illustration">Illustration</button></li>
+            <li><button type="button" class="category-btn" data-category="digital">Digital Art</button></li>
+            <li><button type="button" class="category-btn" data-category="photography">Photography</button></li>
+          </ul>
+        </aside>
+
+        <!-- Right Gallery Area -->
+        <main class="col-8 col-md-9 col-lg-10 py-4 py-md-5 px-3 px-md-4 px-lg-5">
+          
+          <!-- Search, Filter & Sort Toolbar -->
+          <div class="d-flex align-items-center gap-2 gap-md-3 mb-4">
+            <div class="search-box flex-grow-1">
+              <input type="text" id="artworkSearch" class="form-control search-input" placeholder="Search Artworks...">
+              <i class="bi bi-search search-icon"></i>
+            </div>
+
+            <!-- Filter Dropdown (按艺术时期筛选) -->
+            <div class="dropdown">
+              <button type="button" class="toolbar-icon-btn" data-bs-toggle="dropdown" aria-expanded="false" title="Filter by Period">
+                <i class="bi bi-filter"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end custom-dropdown" id="periodFilterMenu">
+                <li><button class="dropdown-item active" type="button" data-period="all">All Periods</button></li>
+                <li><button class="dropdown-item" type="button" data-period="classical">Classical &amp; Baroque</button></li>
+                <li><button class="dropdown-item" type="button" data-period="modern">Modern Art</button></li>
+                <li><button class="dropdown-item" type="button" data-period="contemporary">Contemporary</button></li>
+              </ul>
+            </div>
+
+            <!-- Sort Dropdown (按字母排序) -->
+            <div class="dropdown">
+              <button type="button" class="toolbar-icon-btn" data-bs-toggle="dropdown" aria-expanded="false" title="Sort Artworks">
+                <i class="bi bi-arrow-down-up"></i>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end custom-dropdown" id="sortMenu">
+                <li><button class="dropdown-item active" type="button" data-sort="default">Default Order</button></li>
+                <li><button class="dropdown-item" type="button" data-sort="title-asc">Title: A &rarr; Z</button></li>
+                <li><button class="dropdown-item" type="button" data-sort="title-desc">Title: Z &rarr; A</button></li>
+                <li><button class="dropdown-item" type="button" data-sort="artist-asc">Artist: A &rarr; Z</button></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Artworks Grid: 3 artworks per category (12 total) -->
+          <div class="row g-3 g-md-4" id="artworksGrid">
+            
+            <!-- ================= 1. PAINTING (3 Artworks) ================= -->
+            <div class="col-6 col-lg-4 artwork-item" data-category="painting" data-period="contemporary">
+              <a href="artwork-detail%20-%20Lilies.html" class="artwork-card-link">
+                <div class="artwork-card">
+                  <div class="artwork-thumb">
+                    <img src="Foong-img/lilies.jpg" alt="Lilies">
+                  </div>
+                  <div class="artwork-info">
+                    <h4 class="artwork-title">Lilies</h4>
+                    <p class="artwork-artist">Gerhard Richter</p>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div class="col-6 col-lg-4 artwork-item" data-category="painting" data-period="modern">
+              <a href="artwork-detail%20-%20Wheatfield%20with%20Crows.html" class="artwork-card-link">
+                <div class="artwork-card">
+                  <div class="artwork-thumb">
+                    <img src="Foong-img/wheatfield-with-crows.jpg" alt="Wheatfield with Crows">
+                  </div>
+                  <div class="artwork-info">
+                    <h4 class="artwork-title">Wheatfield with Crows</h4>
+                    <p class="artwork-artist">Vincent van Gogh</p>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div class="col-6 col-lg-4 artwork-item" data-category="painting" data-period="classical">
+              <a href="artwork-detail%20-%20The%20Storm%20on%20the%20Sea%20of%20Galilee.html" class="artwork-card-link">
+                <div class="artwork-card">
+                  <div class="artwork-thumb">
+                    <img src="Foong-img/christ-in-the-storm.jpg!Large.jpg" alt="The Storm on the Sea of Galilee">
+                  </div>
+                  <div class="artwork-info">
+                    <h4 class="artwork-title">The Storm on the Sea of Galilee</h4>
+                    <p class="artwork-artist">Rembrandt</p>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <!-- 2. ILLUSTRATION (3 Artworks) -->
+            <div class="col-6 col-lg-4 artwork-item" data-category="illustration" data-period="contemporary">
+              <a href="artwork-detail%20-%20Field.html" class="artwork-card-link">
+                <div class="artwork-card">
+                  <div class="artwork-thumb">
+                    <img src="Foong-img/field.jpg" alt="Field">
+                  </div>
+                  <div class="artwork-info">
+                    <h4 class="artwork-title">Field</h4>
+                    <p class="artwork-artist">Craig Mullins</p>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div class="col-6 col-lg-4 artwork-item" data-category="illustration" data-period="modern">
+              <a href="artwork-detail%20-%20The%20Slav%20Epic.html" class="artwork-card-link">
+                <div class="artwork-card">
+                  <div class="artwork-thumb">
+                    <img src="Foong-img/the-slav-epic-.jpg" alt="The Slav Epic">
+                  </div>
+                  <div class="artwork-info">
+                    <h4 class="artwork-title">The Slav Epic</h4>
+                    <p class="artwork-artist">Alphonse Mucha</p>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div class="col-6 col-lg-4 artwork-item" data-category="illustration" data-period="classical">
+              <a href="artwork-detail%20-%20The%20Great%20Wave%20off%20Kanagawa.html" class="artwork-card-link">
+                <div class="artwork-card">
+                  <div class="artwork-thumb">
+                    <img src="Foong-img/featured1.jpg" alt="The Great Wave off Kanagawa">
+                  </div>
+                  <div class="artwork-info">
+                    <h4 class="artwork-title">The Great Wave off Kanagawa</h4>
+                    <p class="artwork-artist">Katsushika Hokusai</p>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <!--  3. DIGITAL ART (3 Artworks) -->
+            <div class="col-6 col-lg-4 artwork-item" data-category="digital" data-period="contemporary">
+              <a href="artwork-detail%20-%20Everydays%20The%20First%205000%20Days.html" class="artwork-card-link">
+                <div class="artwork-card">
+                  <div class="artwork-thumb">
+                    <img src="Foong-img/The%20First%205000%20Days.jpg" alt="Everydays: The First 5000 Days">
+                  </div>
+                  <div class="artwork-info">
+                    <h4 class="artwork-title">Everydays: The First 5000 Days</h4>
+                    <p class="artwork-artist">Beeple (Mike Winkelmann)</p>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div class="col-6 col-lg-4 artwork-item" data-category="digital" data-period="contemporary">
+              <a href="artwork-detail%20-%20Machine%20Hallucinations.html" class="artwork-card-link">
+                <div class="artwork-card">
+                  <div class="artwork-thumb">
+                    <img src="Foong-img/Machine%20Hallucinations.jpg" alt="Machine Hallucinations">
+                  </div>
+                  <div class="artwork-info">
+                    <h4 class="artwork-title">Machine Hallucinations</h4>
+                    <p class="artwork-artist">Refik Anadol</p>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div class="col-6 col-lg-4 artwork-item" data-category="digital" data-period="contemporary">
+              <a href="artwork-detail%20-%20The%20Flower%20Thrower.html" class="artwork-card-link">
+                <div class="artwork-card">
+                  <div class="artwork-thumb">
+                    <img src="Foong-img/The%20Flower%20Thrower.jpg" alt="The Flower Thrower">
+                  </div>
+                  <div class="artwork-info">
+                    <h4 class="artwork-title">The Flower Thrower</h4>
+                    <p class="artwork-artist">Banksy</p>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <!--  4. PHOTOGRAPHY (3 Artworks)  -->
+            <div class="col-6 col-lg-4 artwork-item" data-category="photography" data-period="modern">
+              <a href="artwork-detail%20-%20Alberto%20Giacometti.html" class="artwork-card-link">
+                <div class="artwork-card">
+                  <div class="artwork-thumb">
+                    <img src="Foong-img/alberto-giacometti.jpg!Large.jpg" alt="Alberto Giacometti">
+                  </div>
+                  <div class="artwork-info">
+                    <h4 class="artwork-title">Alberto Giacometti</h4>
+                    <p class="artwork-artist">Henri Cartier-Bresson</p>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div class="col-6 col-lg-4 artwork-item" data-category="photography" data-period="modern">
+              <a href="artwork-detail%20-%20Moonrise,%20Hernandez.html" class="artwork-card-link">
+                <div class="artwork-card">
+                  <div class="artwork-thumb">
+                    <img src="Foong-img/Moonrise,%20Hernandez.jpg" alt="Moonrise, Hernandez">
+                  </div>
+                  <div class="artwork-info">
+                    <h4 class="artwork-title">Moonrise, Hernandez</h4>
+                    <p class="artwork-artist">Ansel Adams</p>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div class="col-6 col-lg-4 artwork-item" data-category="photography" data-period="contemporary">
+              <a href="artwork-detail%20-%20Untitled%20Film%20Still-21.html" class="artwork-card-link">
+                <div class="artwork-card">
+                  <div class="artwork-thumb">
+                    <img src="Foong-img/Untitled%20Film%20Still.jpg" alt="Untitled Film Still #21">
+                  </div>
+                  <div class="artwork-info">
+                    <h4 class="artwork-title">Untitled Film Still #21</h4>
+                    <p class="artwork-artist">Cindy Sherman</p>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+          </div>
+        </main>
+      </div>
+    </section>
+
+   <!-- Footer -->
+    <footer class="custom-footer pt-5 pb-4">
+      <div class="container px-3 px-md-5">
+        <div class="row text-center pb-4 footer-divider">
+          <div class="col-4 footer-col border-end border-light border-opacity-25">
+            <h4>ART SPACE</h4>
+            <p class="mb-0">Discover the beauty of art through different styles, stories and creative expressions.</p>
+          </div>
+          <div class="col-4 footer-col border-end border-light border-opacity-25">
+            <h4>Quick Links</h4>
+            <ul class="list-unstyled mb-0">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="artworks.html">Artworks</a></li>
+              <li><a href="artists.html">Artists</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+          <div class="col-4 footer-col">
+            <h4>Follow Us</h4>
+            <div class="d-flex justify-content-center align-items-center gap-3 mt-2 social-links">
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <i class="bi bi-instagram"></i>
+              </a>
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <i class="bi bi-facebook"></i>
+              </a>
+              <a href="https://www.whatsapp.com/" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                <i class="bi bi-whatsapp"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="text-center pt-3 copyright">
+          &copy; 2026 Art Space. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Category, Period Filter, Sort & Live Search Script -->
+    <script>
+      const categoryBtns = document.querySelectorAll('.category-btn');
+      const periodBtns = document.querySelectorAll('#periodFilterMenu .dropdown-item');
+      const sortBtns = document.querySelectorAll('#sortMenu .dropdown-item');
+      const artworksGrid = document.getElementById('artworksGrid');
+      const artworkItems = Array.from(document.querySelectorAll('.artwork-item'));
+      const searchInput = document.getElementById('artworkSearch');
+
+      let currentCategory = 'all';
+      let currentPeriod = 'all';
+
+      function filterArtworks() {
+        const keyword = searchInput.value.toLowerCase().trim();
+        artworkItems.forEach(item => {
+          const itemCategory = item.getAttribute('data-category');
+          const itemPeriod = item.getAttribute('data-period') || 'all';
+          const title = item.querySelector('.artwork-title').textContent.toLowerCase();
+          const artist = item.querySelector('.artwork-artist').textContent.toLowerCase();
+
+          const matchCategory = (currentCategory === 'all' || itemCategory === currentCategory);
+          const matchPeriod = (currentPeriod === 'all' || itemPeriod === currentPeriod);
+          const matchKeyword = (title.includes(keyword) || artist.includes(keyword));
+
+          item.style.display = (matchCategory && matchPeriod && matchKeyword) ? '' : 'none';
+        });
+      }
+
+      // 1. 左侧分类筛选
+      categoryBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          categoryBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentCategory = btn.getAttribute('data-category');
+          filterArtworks();
+        });
+      });
+
+      // 2. 右上角 Filter 时期筛选
+      periodBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          periodBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentPeriod = btn.getAttribute('data-period');
+          filterArtworks();
+        });
+      });
+
+      // 3. 右上角 Sort 排序
+      sortBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          sortBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const sortType = btn.getAttribute('data-sort');
+          const sorted = [...artworkItems];
+
+          if (sortType === 'title-asc') {
+            sorted.sort((a, b) => a.querySelector('.artwork-title').textContent.localeCompare(b.querySelector('.artwork-title').textContent));
+          } else if (sortType === 'title-desc') {
+            sorted.sort((a, b) => b.querySelector('.artwork-title').textContent.localeCompare(a.querySelector('.artwork-title').textContent));
+          } else if (sortType === 'artist-asc') {
+            sorted.sort((a, b) => a.querySelector('.artwork-artist').textContent.localeCompare(b.querySelector('.artwork-artist').textContent));
+          }
+          sorted.forEach(item => artworksGrid.appendChild(item));
+        });
+      });
+
+      // 4. 搜索框实时搜索
+      searchInput.addEventListener('input', filterArtworks);
+
+      // 5. 自动读取网址 ?category=... 参数并激活对应分类（如从 About Us 或 Home 跳转过来）
+      const urlParams = new URLSearchParams(window.location.search);
+      const initialCategory = urlParams.get('category');
+      if (initialCategory) {
+        const targetBtn = document.querySelector(`.category-btn[data-category="${initialCategory}"]`);
+        if (targetBtn) {
+          targetBtn.click();
+        }
+      }
+    </script>
+  </body>
+</html>

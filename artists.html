@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ART SPACE - Artists</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- 1. Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- 2. Google Fonts: Playfair & Lato -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Noto+Sans+Cypriot&family=Playfair:ital,opsz,wght@0,5..1200,300..900;1,5..1200,300..900&display=swap" rel="stylesheet">
+
+    <!-- 3. Shared Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top custom-navbar">
+      <div class="container-fluid px-4 px-lg-5">
+        <a class="navbar-brand" href="index.html">
+          <img src="Foong-img/logo.png" alt="ART SPACE Logo" class="nav-logo">
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+          <ul class="navbar-nav gap-lg-4 text-center py-3 py-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="artworks.html">Artworks</a></li>
+            <li class="nav-item"><a class="nav-link active" href="artists.html">Artists</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Artists Hero Banner -->
+    <section class="artists-hero d-flex align-items-center">
+      <div class="container px-4 px-lg-5">
+        <div class="hero-content">
+          <h1>Artists</h1>
+          <p>Discover the minds behind the masterpieces.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Artists Directory Section -->
+    <section class="container py-5 px-4 px-lg-5">
+      
+      <!-- Search, Filter & Sort Toolbar -->
+      <div class="d-flex align-items-center justify-content-center gap-2 gap-md-3 mb-5 mx-auto artists-toolbar">
+        <div class="search-box flex-grow-1">
+          <input type="text" id="artistSearch" class="form-control search-input" placeholder="Search Artists...">
+          <i class="bi bi-search search-icon"></i>
+        </div>
+
+        <!-- Filter Dropdown (按艺术领域筛选，与 Artworks 分类一致) -->
+        <div class="dropdown">
+          <button type="button" class="toolbar-icon-btn" data-bs-toggle="dropdown" aria-expanded="false" title="Filter by Discipline">
+            <i class="bi bi-filter"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end custom-dropdown" id="artistFilterMenu">
+            <li><button class="dropdown-item active" type="button" data-style="all">All Artists</button></li>
+            <li><button class="dropdown-item" type="button" data-style="painting">Painting</button></li>
+            <li><button class="dropdown-item" type="button" data-style="illustration">Illustration</button></li>
+            <li><button class="dropdown-item" type="button" data-style="digital">Digital Art</button></li>
+            <li><button class="dropdown-item" type="button" data-style="photography">Photography</button></li>
+          </ul>
+        </div>
+
+        <!-- Sort Dropdown (按姓名排序) -->
+        <div class="dropdown">
+          <button type="button" class="toolbar-icon-btn" data-bs-toggle="dropdown" aria-expanded="false" title="Sort Artists">
+            <i class="bi bi-arrow-down-up"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end custom-dropdown" id="artistSortMenu">
+            <li><button class="dropdown-item active" type="button" data-sort="default">Default Order</button></li>
+            <li><button class="dropdown-item" type="button" data-sort="name-asc">Name: A &rarr; Z</button></li>
+            <li><button class="dropdown-item" type="button" data-sort="name-desc">Name: Z &rarr; A</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Artists Grid (12 Artists matching Artworks page): Mobile 2列 | Tablet 3列 | Desktop 4列 -->
+      <div class="row g-3 g-md-4" id="artistsGrid">
+        
+        <!-- 1. PAINTING ARTISTS -->
+        <!-- 1. Gerhard Richter -->
+        <div class="col-6 col-md-4 col-lg-3 artist-item" data-style="painting">
+          <a href="artist-detail%20-%20Gerhard%20Richter.html" class="artwork-card-link">
+            <div class="artwork-card text-center">
+              <div class="artist-thumb">
+                <img src="Foong-img/Gerhard%20Richter.jpg" alt="Gerhard Richter">
+              </div>
+              <div class="artwork-info">
+                <h4 class="artwork-title">Gerhard Richter</h4>
+                <p class="artwork-artist">(1932 – present)</p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- 2. Vincent van Gogh -->
+        <div class="col-6 col-md-4 col-lg-3 artist-item" data-style="painting">
+          <a href="artist-detail%20-%20Vincent%20van%20Gogh.html" class="artwork-card-link">
+            <div class="artwork-card text-center">
+              <div class="artist-thumb">
+                <img src="Foong-img/Vincent%20van%20Gogh.jpe" alt="Vincent van Gogh">
+              </div>
+              <div class="artwork-info">
+                <h4 class="artwork-title">Vincent van Gogh</h4>
+                <p class="artwork-artist">(1853 – 1890)</p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- 3. Rembrandt -->
+        <div class="col-6 col-md-4 col-lg-3 artist-item" data-style="painting">
+          <a href="artist-detail%20-%20Rembrandt.html" class="artwork-card-link">
+            <div class="artwork-card text-center">
+              <div class="artist-thumb">
+                <img src="Foong-img/rembrandt.jpg" alt="Rembrandt">
+              </div>
+              <div class="artwork-info">
+                <h4 class="artwork-title">Rembrandt</h4>
+                <p class="artwork-artist">(1606 – 1669)</p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- 2. ILLUSTRATION ARTISTS -->
+        <!-- 4. Craig Mullins -->
+        <div class="col-6 col-md-4 col-lg-3 artist-item" data-style="illustration">
+          <a href="artist-detail%20-%20Craig%20Mullins.html" class="artwork-card-link">
+            <div class="artwork-card text-center">
+              <div class="artist-thumb">
+                <img src="Foong-img/craig-mullins.jpg" alt="Craig Mullins">
+              </div>
+              <div class="artwork-info">
+                <h4 class="artwork-title">Craig Mullins</h4>
+                <p class="artwork-artist">(1964 – present)</p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- 5. Alphonse Mucha -->
+        <div class="col-6 col-md-4 col-lg-3 artist-item" data-style="illustration">
+          <a href="artist-detail%20-%20Alphonse%20Mucha.html" class="artwork-card-link">
+            <div class="artwork-card text-center">
+              <div class="artist-thumb">
+                <img src="Foong-img/alphonse%20mucha.png" alt="Alphonse Mucha">
+              </div>
+              <div class="artwork-info">
+                <h4 class="artwork-title">Alphonse Mucha</h4>
+                <p class="artwork-artist">(1860 – 1939)</p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- 6. Katsushika Hokusai -->
+        <div class="col-6 col-md-4 col-lg-3 artist-item" data-style="illustration">
+          <a href="artist-detail%20-%20Katsushika%20Hokusai.html" class="artwork-card-link">
+            <div class="artwork-card text-center">
+              <div class="artist-thumb">
+                <img src="Foong-img/Katsushika%20Hokusai.jpg" alt="Katsushika Hokusai">
+              </div>
+              <div class="artwork-info">
+                <h4 class="artwork-title">Katsushika Hokusai</h4>
+                <p class="artwork-artist">(1760 – 1849)</p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- 3. DIGITAL ART ARTISTS -->
+        <!-- 7. Beeple (Mike Winkelmann) -->
+        <div class="col-6 col-md-4 col-lg-3 artist-item" data-style="digital">
+          <a href="artist-detail%20-%20Beeple.html" class="artwork-card-link">
+            <div class="artwork-card text-center">
+              <div class="artist-thumb">
+                <img src="Foong-img/Beeple%20(Mike%20Winkelmann).jpe" alt="Beeple">
+              </div>
+              <div class="artwork-info">
+                <h4 class="artwork-title">Beeple (Mike Winkelmann)</h4>
+                <p class="artwork-artist">(1981 – present)</p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- 8. Refik Anadol -->
+        <div class="col-6 col-md-4 col-lg-3 artist-item" data-style="digital">
+          <a href="artist-detail%20-%20Refik%20Anadol.html" class="artwork-card-link">
+            <div class="artwork-card text-center">
+              <div class="artist-thumb">
+                <img src="Foong-img/Refik%20Anadol.jpg" alt="Refik Anadol">
+              </div>
+              <div class="artwork-info">
+                <h4 class="artwork-title">Refik Anadol</h4>
+                <p class="artwork-artist">(1985 – present)</p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- 9. Banksy -->
+        <div class="col-6 col-md-4 col-lg-3 artist-item" data-style="digital">
+          <a href="artist-detail%20-%20Banksy.html" class="artwork-card-link">
+            <div class="artwork-card text-center">
+              <div class="artist-thumb">
+                <img src="Foong-img/Banksy.jpe" alt="Banksy">
+              </div>
+              <div class="artwork-info">
+                <h4 class="artwork-title">Banksy</h4>
+                <p class="artwork-artist">(1974 – present)</p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- 4. PHOTOGRAPHY ARTISTS-->
+        <!-- 10. Henri Cartier-Bresson -->
+        <div class="col-6 col-md-4 col-lg-3 artist-item" data-style="photography">
+          <a href="artist-detail%20-%20Henri%20Cartier-Bresson.html" class="artwork-card-link">
+            <div class="artwork-card text-center">
+              <div class="artist-thumb">
+                <img src="Foong-img/Henri%20Cartier-Bresson.png" alt="Henri Cartier-Bresson">
+              </div>
+              <div class="artwork-info">
+                <h4 class="artwork-title">Henri Cartier-Bresson</h4>
+                <p class="artwork-artist">(1908 – 2004)</p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- 11. Ansel Adams -->
+        <div class="col-6 col-md-4 col-lg-3 artist-item" data-style="photography">
+          <a href="artist-detail%20-%20Ansel%20Adams.html" class="artwork-card-link">
+            <div class="artwork-card text-center">
+              <div class="artist-thumb">
+                <img src="Foong-img/Ansel%20Adams.jpe" alt="Ansel Adams">
+              </div>
+              <div class="artwork-info">
+                <h4 class="artwork-title">Ansel Adams</h4>
+                <p class="artwork-artist">(1902 – 1984)</p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- 12. Cindy Sherman -->
+        <div class="col-6 col-md-4 col-lg-3 artist-item" data-style="photography">
+          <a href="artist-detail%20-%20Cindy%20Sherman.html" class="artwork-card-link">
+            <div class="artwork-card text-center">
+              <div class="artist-thumb">
+                <img src="Foong-img/Cindy%20Sherman.png" alt="Cindy Sherman">
+              </div>
+              <div class="artwork-info">
+                <h4 class="artwork-title">Cindy Sherman</h4>
+                <p class="artwork-artist">(1954 – present)</p>
+              </div>
+            </div>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="custom-footer pt-5 pb-4">
+      <div class="container px-3 px-md-5">
+        <div class="row text-center pb-4 footer-divider">
+          <div class="col-4 footer-col border-end border-light border-opacity-25">
+            <h4>ART SPACE</h4>
+            <p class="mb-0">Discover the beauty of art through different styles, stories and creative expressions.</p>
+          </div>
+          <div class="col-4 footer-col border-end border-light border-opacity-25">
+            <h4>Quick Links</h4>
+            <ul class="list-unstyled mb-0">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="artworks.html">Artworks</a></li>
+              <li><a href="artists.html">Artists</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+          <div class="col-4 footer-col">
+            <h4>Follow Us</h4>
+            <div class="d-flex justify-content-center align-items-center gap-3 mt-2 social-links">
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <i class="bi bi-instagram"></i>
+              </a>
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                <i class="bi bi-facebook"></i>
+              </a>
+              <a href="https://www.whatsapp.com/" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                <i class="bi bi-whatsapp"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="text-center pt-3 copyright">
+          &copy; 2026 Art Space. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Search, Filter & Sort Script -->
+    <script>
+      const filterBtns = document.querySelectorAll('#artistFilterMenu .dropdown-item');
+      const sortBtns = document.querySelectorAll('#artistSortMenu .dropdown-item');
+      const artistsGrid = document.getElementById('artistsGrid');
+      const artistItems = Array.from(document.querySelectorAll('.artist-item'));
+      const searchInput = document.getElementById('artistSearch');
+
+      let currentStyle = 'all';
+
+      function filterArtists() {
+        const keyword = searchInput.value.toLowerCase().trim();
+        artistItems.forEach(item => {
+          const itemStyle = item.getAttribute('data-style');
+          const name = item.querySelector('.artwork-title').textContent.toLowerCase();
+          const years = item.querySelector('.artwork-artist').textContent.toLowerCase();
+
+          const matchStyle = (currentStyle === 'all' || itemStyle === currentStyle);
+          const matchKeyword = (name.includes(keyword) || years.includes(keyword));
+
+          item.style.display = (matchStyle && matchKeyword) ? '' : 'none';
+        });
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentStyle = btn.getAttribute('data-style');
+          filterArtists();
+        });
+      });
+
+      sortBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          sortBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const sortType = btn.getAttribute('data-sort');
+          const sorted = [...artistItems];
+
+          if (sortType === 'name-asc') {
+            sorted.sort((a, b) => a.querySelector('.artwork-title').textContent.localeCompare(b.querySelector('.artwork-title').textContent));
+          } else if (sortType === 'name-desc') {
+            sorted.sort((a, b) => b.querySelector('.artwork-title').textContent.localeCompare(a.querySelector('.artwork-title').textContent));
+          }
+          sorted.forEach(item => artistsGrid.appendChild(item));
+        });
+      });
+
+      searchInput.addEventListener('input', filterArtists);
+    </script>
+  </body>
+</html>
